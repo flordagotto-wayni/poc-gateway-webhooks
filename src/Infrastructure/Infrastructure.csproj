@@ -4,6 +4,7 @@
 		<TargetFramework>net9.0</TargetFramework>
 		<ImplicitUsings>enable</ImplicitUsings>
 		<Nullable>enable</Nullable>
+		<RootNamespace>Wayni.PaymentPix.Gateway.Webhooks.Infrastructure</RootNamespace>
 	</PropertyGroup>
 
 	<ItemGroup>
@@ -30,6 +31,7 @@
 		<PackageReference Include="Serilog.Enrichers.Environment" Version="3.0.1" />
 		<PackageReference Include="Serilog.Exceptions" Version="8.4.0" />
 		<PackageReference Include="Serilog.Exceptions.EntityFrameworkCore" Version="8.4.0" />
+		<PackageReference Include="Yarp.ReverseProxy" Version="2.3.0" />
 	</ItemGroup>
 
 	<ItemGroup>
@@ -37,8 +39,8 @@
 	</ItemGroup>
 
 	<ItemGroup>
-		<ProjectReference Include="..\Wayni.PaymentPix.Gateway.Webhooks.Application\Wayni.PaymentPix.Gateway.Webhooks.Application.csproj" />
-		<ProjectReference Include="..\Wayni.PaymentPix.Gateway.Webhooks.Domain\Wayni.PaymentPix.Gateway.Webhooks.Domain.csproj" />
+		<ProjectReference Include="..\Application\Application.csproj" />
+		<ProjectReference Include="..\Domain\Domain.csproj" />
 	</ItemGroup>
 
 </Project>

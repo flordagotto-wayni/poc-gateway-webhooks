@@ -6,6 +6,7 @@
         <ImplicitUsings>enable</ImplicitUsings>
         <DockerDefaultTargetOS>Linux</DockerDefaultTargetOS>
         <UserSecretsId>d20a6112-7a21-4832-8a7f-36e6947d774a</UserSecretsId>
+        <RootNamespace>Wayni.PaymentPix.Gateway.Webhooks.Api</RootNamespace>
     </PropertyGroup>
 
     <ItemGroup>
@@ -16,8 +17,8 @@
     </ItemGroup>
 
     <ItemGroup>
-      <ProjectReference Include="..\Wayni.PaymentPix.Gateway.Webhooks.Application\Wayni.PaymentPix.Gateway.Webhooks.Application.csproj" />
-      <ProjectReference Include="..\Wayni.PaymentPix.Gateway.Webhooks.Infrastructure\Wayni.PaymentPix.Gateway.Webhooks.Infrastructure.csproj" />
+      <ProjectReference Include="..\Application\Application.csproj" />
+      <ProjectReference Include="..\Infrastructure\Infrastructure.csproj" />
     </ItemGroup>
 
     <ItemGroup>

@@ -4,6 +4,7 @@
         <TargetFramework>net9.0</TargetFramework>
         <ImplicitUsings>enable</ImplicitUsings>
         <Nullable>enable</Nullable>
+        <RootNamespace>Wayni.PaymentPix.Gateway.Webhooks.Domain</RootNamespace>
     </PropertyGroup>
 
     <ItemGroup>

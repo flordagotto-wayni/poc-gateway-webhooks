@@ -24,7 +24,7 @@ public class ConfigureSwaggerOptions : IConfigureOptions<SwaggerGenOptions>
         var info = new OpenApiInfo
         {
             Version = description.ApiVersion.ToString(),
-            Title = "Wayni.PaymentPix.Gateway.Webhooks.Api",
+            Title = "Api",
             Description = "Web API del producto Wayni"
         };
         if (description.IsDeprecated)

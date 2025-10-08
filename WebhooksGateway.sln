@@ -3,13 +3,13 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
 VisualStudioVersion = 17.0.31903.59
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Wayni.PaymentPix.Gateway.Webhooks.Domain", "src\Wayni.PaymentPix.Gateway.Webhooks.Domain\Wayni.PaymentPix.Gateway.Webhooks.Domain.csproj", "{D94E5403-6571-4713-A1BA-FB95A4E3E6BD}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Domain", "src\Domain\Domain.csproj", "{D94E5403-6571-4713-A1BA-FB95A4E3E6BD}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Wayni.PaymentPix.Gateway.Webhooks.Application", "src\Wayni.PaymentPix.Gateway.Webhooks.Application\Wayni.PaymentPix.Gateway.Webhooks.Application.csproj", "{68DFC960-80B3-4FBD-83A8-7F2D1652C960}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Application", "src\Application\Application.csproj", "{68DFC960-80B3-4FBD-83A8-7F2D1652C960}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Wayni.PaymentPix.Gateway.Webhooks.Api", "src\Wayni.PaymentPix.Gateway.Webhooks.Api\Wayni.PaymentPix.Gateway.Webhooks.Api.csproj", "{C10BE957-8D4B-430E-A649-9027325C3904}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Api", "src\Api\Api.csproj", "{C10BE957-8D4B-430E-A649-9027325C3904}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Wayni.PaymentPix.Gateway.Webhooks.Infrastructure", "src\Wayni.PaymentPix.Gateway.Webhooks.Infrastructure\Wayni.PaymentPix.Gateway.Webhooks.Infrastructure.csproj", "{611B885C-324E-4E87-B0DB-978DA525F65D}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Infrastructure", "src\Infrastructure\Infrastructure.csproj", "{611B885C-324E-4E87-B0DB-978DA525F65D}"
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{76EEC427-2A3E-4695-8280-7C8C7C3BEB8D}"
 EndProject

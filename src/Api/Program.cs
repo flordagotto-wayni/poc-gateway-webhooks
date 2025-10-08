@@ -1,5 +1,8 @@
 using Serilog;
 using Wayni.PaymentPix.Gateway.Webhooks.Api.Extensions;
+using Wayni.PaymentPix.Gateway.Webhooks.Application.Common.Handlers;
+using Wayni.PaymentPix.Gateway.Webhooks.Application.Common.Interfaces;
+using Wayni.PaymentPix.Gateway.Webhooks.Infrastructure.Configurations;
 using Wayni.PaymentPix.Gateway.Webhooks.Infrastructure.Logging;
 using Wayni.PaymentPix.Gateway.Webhooks.Infrastructure.Logging.Serilog;
 
@@ -27,6 +30,8 @@ try
     #region Inyeccion de dependencias
 
     builder.ConfigureServices();
+    builder.Services.AddHttpForwarder();
+    builder.Services.AddScoped<IWebhookProcessor, KamiPayWebhookProcessor>();
 
     #endregion
     
@@ -37,10 +42,15 @@ try
     
     #endregion
 
+    builder.Services.Configure<WebhookRoutingOptions>(
+        builder.Configuration.GetSection("WebhookRouting"));
+    
     var app = builder.Build();
 
     app.ConfigureMiddleware();
 
+    app.MapReverseProxy();
+    
     await app.RunAsync();
 }
 catch (Exception ex) when (!ex.GetType().Name.Equals("HostAbortedException", StringComparison.Ordinal))
