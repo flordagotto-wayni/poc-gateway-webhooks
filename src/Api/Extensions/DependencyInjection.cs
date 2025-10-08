@@ -8,7 +8,6 @@ using Wayni.PaymentPix.Gateway.Webhooks.Application;
 using Wayni.PaymentPix.Gateway.Webhooks.Infrastructure;
 using Wayni.PaymentPix.Gateway.Webhooks.Infrastructure.Correlation;
 using Wayni.PaymentPix.Gateway.Webhooks.Infrastructure.Cors;
-using Wayni.PaymentPix.Gateway.Webhooks.Infrastructure.HealthChecks;
 using Wayni.PaymentPix.Gateway.Webhooks.Infrastructure.Logging;
 
 namespace Wayni.PaymentPix.Gateway.Webhooks.Api.Extensions;
@@ -122,6 +121,5 @@ public static class DependencyInjection
         app.UseCorsPolicy();
         app.UseCorrelationId();
         app.UseSerilogLogging();
-        app.UseHealthChecks();
     }
 }

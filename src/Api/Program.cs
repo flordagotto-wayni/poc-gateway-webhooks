@@ -24,11 +24,12 @@ try
     #region Serilog Configuration
     
     builder.ConfigureSerilog();
-    
+
     #endregion
-    
+
     #region Inyeccion de dependencias
 
+    builder.Services.AddHttpClient();
     builder.ConfigureServices();
     builder.Services.AddHttpForwarder();
     builder.Services.AddScoped<IWebhookProcessor, KamiPayWebhookProcessor>();
@@ -43,7 +44,7 @@ try
     #endregion
 
     builder.Services.Configure<WebhookRoutingOptions>(
-        builder.Configuration.GetSection("WebhookRouting"));
+        builder.Configuration.GetSection("Yarp:WebhookRouting"));
     
     var app = builder.Build();
 

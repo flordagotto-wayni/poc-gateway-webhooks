@@ -15,11 +15,6 @@ public static class DependencyInjection
             .ValidateDataAnnotations()
             .ValidateOnStart();
         
-        services.AddOptions<DatabaseSetting>()
-            .BindConfiguration(nameof(DatabaseSetting))
-            .ValidateDataAnnotations()
-            .ValidateOnStart();
-
         return services;
     }
 }

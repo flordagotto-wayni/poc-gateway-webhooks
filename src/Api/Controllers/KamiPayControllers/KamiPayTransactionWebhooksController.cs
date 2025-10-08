@@ -1,5 +1,6 @@
 ﻿using Asp.Versioning;
 using System.Net;
+using System.Net.Http;
 using Wayni.PaymentPix.Gateway.Webhooks.Application.Common.Interfaces;
 using Wayni.PaymentPix.Gateway.Webhooks.Domain.Entities;
 using Yarp.ReverseProxy.Forwarder;
@@ -9,22 +10,12 @@ namespace WebhooksGateway.Api.Controllers.V1;
 [ApiVersion("1.0")]
 public partial class KamiPayTransactionWebhooksController : BaseApiController
 {
-    private readonly IHttpForwarder _httpForwarder;
+    private readonly HttpClient _httpClient;
     private readonly IWebhookProcessor _webhookProcessor;
-    private static readonly HttpMessageInvoker _httpClient = new(new SocketsHttpHandler
-    {
-        AllowAutoRedirect = false,
-        UseProxy = false,
-        AutomaticDecompression = DecompressionMethods.None,
-    });
-    private static readonly ForwarderRequestConfig _forwarderConfig = new()
-    {
-        ActivityTimeout = TimeSpan.FromSeconds(30)
-    };
 
-    public KamiPayTransactionWebhooksController(IHttpForwarder httpForwarder, IWebhookProcessor webhookProcessor)
+    public KamiPayTransactionWebhooksController(IHttpClientFactory httpClientFactory, IWebhookProcessor webhookProcessor)
     {
-        _httpForwarder = httpForwarder;
+        _httpClient = httpClientFactory.CreateClient();
         _webhookProcessor = webhookProcessor;
     }
     
@@ -38,8 +29,14 @@ public partial class KamiPayTransactionWebhooksController : BaseApiController
 
         if (!success) return BadRequest("No routing destination");
 
-        var error = await _httpForwarder.SendAsync(HttpContext, destinationUrl, _httpClient, _forwarderConfig);
+        var response = await _httpClient.PostAsJsonAsync(destinationUrl, request);
 
-        return error == ForwarderError.None ? Ok() : StatusCode(502);
+        if (response.IsSuccessStatusCode)
+            return Ok();
+
+        var errorContent = await response.Content.ReadAsStringAsync();
+        Console.WriteLine($"Error reenviando webhook: {errorContent}");
+
+        return StatusCode((int)response.StatusCode, errorContent);
     }
 }
