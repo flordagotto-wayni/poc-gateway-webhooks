@@ -1,0 +1,6 @@
+﻿services:
+  wayni.paymentpix.gateway.webhooks.api:
+    image: wayni.paymentpix.gateway.webhooks.api
+    build:
+      context: .
+      dockerfile: src/Wayni.PaymentPix.Gateway.Webhooks.Api/Dockerfile

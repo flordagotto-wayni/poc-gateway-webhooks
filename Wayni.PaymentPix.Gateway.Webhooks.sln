@@ -1,0 +1,76 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Wayni.PaymentPix.Gateway.Webhooks.Domain", "src\Wayni.PaymentPix.Gateway.Webhooks.Domain\Wayni.PaymentPix.Gateway.Webhooks.Domain.csproj", "{D94E5403-6571-4713-A1BA-FB95A4E3E6BD}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Wayni.PaymentPix.Gateway.Webhooks.Application", "src\Wayni.PaymentPix.Gateway.Webhooks.Application\Wayni.PaymentPix.Gateway.Webhooks.Application.csproj", "{68DFC960-80B3-4FBD-83A8-7F2D1652C960}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Wayni.PaymentPix.Gateway.Webhooks.Api", "src\Wayni.PaymentPix.Gateway.Webhooks.Api\Wayni.PaymentPix.Gateway.Webhooks.Api.csproj", "{C10BE957-8D4B-430E-A649-9027325C3904}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Wayni.PaymentPix.Gateway.Webhooks.Infrastructure", "src\Wayni.PaymentPix.Gateway.Webhooks.Infrastructure\Wayni.PaymentPix.Gateway.Webhooks.Infrastructure.csproj", "{611B885C-324E-4E87-B0DB-978DA525F65D}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{76EEC427-2A3E-4695-8280-7C8C7C3BEB8D}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{F688C68A-E862-4052-8DC2-F6F7ED362EAE}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Wayni.PaymentPix.Gateway.Webhooks.ApplicationUnitTests", "tests\Wayni.PaymentPix.Gateway.Webhooks.ApplicationUnitTests\Wayni.PaymentPix.Gateway.Webhooks.ApplicationUnitTests.csproj", "{0E2E6F65-EF97-4C1C-8672-EBF00382F25B}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Wayni.PaymentPix.Gateway.Webhooks.ArchitecturalTests", "tests\Wayni.PaymentPix.Gateway.Webhooks.ArchitecturalTests\Wayni.PaymentPix.Gateway.Webhooks.ArchitecturalTests.csproj", "{9042C8B5-5D03-460C-81CF-0D273895B87F}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Wayni.PaymentPix.Gateway.Webhooks.IntegrationTests", "tests\Wayni.PaymentPix.Gateway.Webhooks.IntegrationTests\Wayni.PaymentPix.Gateway.Webhooks.IntegrationTests.csproj", "{364614AA-D329-408D-93C1-0717B490BA60}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution Items", "{060964E3-077D-4781-AA1E-78EBE345303D}"
+	ProjectSection(SolutionItems) = preProject
+		compose.yaml = compose.yaml
+	EndProjectSection
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{D94E5403-6571-4713-A1BA-FB95A4E3E6BD}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D94E5403-6571-4713-A1BA-FB95A4E3E6BD}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D94E5403-6571-4713-A1BA-FB95A4E3E6BD}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D94E5403-6571-4713-A1BA-FB95A4E3E6BD}.Release|Any CPU.Build.0 = Release|Any CPU
+		{68DFC960-80B3-4FBD-83A8-7F2D1652C960}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{68DFC960-80B3-4FBD-83A8-7F2D1652C960}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{68DFC960-80B3-4FBD-83A8-7F2D1652C960}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{68DFC960-80B3-4FBD-83A8-7F2D1652C960}.Release|Any CPU.Build.0 = Release|Any CPU
+		{C10BE957-8D4B-430E-A649-9027325C3904}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C10BE957-8D4B-430E-A649-9027325C3904}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C10BE957-8D4B-430E-A649-9027325C3904}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C10BE957-8D4B-430E-A649-9027325C3904}.Release|Any CPU.Build.0 = Release|Any CPU
+		{611B885C-324E-4E87-B0DB-978DA525F65D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{611B885C-324E-4E87-B0DB-978DA525F65D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{611B885C-324E-4E87-B0DB-978DA525F65D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{611B885C-324E-4E87-B0DB-978DA525F65D}.Release|Any CPU.Build.0 = Release|Any CPU
+		{0E2E6F65-EF97-4C1C-8672-EBF00382F25B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0E2E6F65-EF97-4C1C-8672-EBF00382F25B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0E2E6F65-EF97-4C1C-8672-EBF00382F25B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0E2E6F65-EF97-4C1C-8672-EBF00382F25B}.Release|Any CPU.Build.0 = Release|Any CPU
+		{9042C8B5-5D03-460C-81CF-0D273895B87F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{9042C8B5-5D03-460C-81CF-0D273895B87F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{9042C8B5-5D03-460C-81CF-0D273895B87F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{9042C8B5-5D03-460C-81CF-0D273895B87F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{364614AA-D329-408D-93C1-0717B490BA60}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{364614AA-D329-408D-93C1-0717B490BA60}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{364614AA-D329-408D-93C1-0717B490BA60}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{364614AA-D329-408D-93C1-0717B490BA60}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{C10BE957-8D4B-430E-A649-9027325C3904} = {76EEC427-2A3E-4695-8280-7C8C7C3BEB8D}
+		{68DFC960-80B3-4FBD-83A8-7F2D1652C960} = {76EEC427-2A3E-4695-8280-7C8C7C3BEB8D}
+		{D94E5403-6571-4713-A1BA-FB95A4E3E6BD} = {76EEC427-2A3E-4695-8280-7C8C7C3BEB8D}
+		{611B885C-324E-4E87-B0DB-978DA525F65D} = {76EEC427-2A3E-4695-8280-7C8C7C3BEB8D}
+		{0E2E6F65-EF97-4C1C-8672-EBF00382F25B} = {F688C68A-E862-4052-8DC2-F6F7ED362EAE}
+		{9042C8B5-5D03-460C-81CF-0D273895B87F} = {F688C68A-E862-4052-8DC2-F6F7ED362EAE}
+		{364614AA-D329-408D-93C1-0717B490BA60} = {F688C68A-E862-4052-8DC2-F6F7ED362EAE}
+	EndGlobalSection
+EndGlobal
