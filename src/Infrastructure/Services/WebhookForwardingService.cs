@@ -1,26 +1,24 @@
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 using Wayni.PaymentPix.Gateway.Webhooks.Application.Common.Interfaces;
-using Wayni.PaymentPix.Gateway.Webhooks.Domain.Entities;
 using Wayni.PaymentPix.Gateway.Webhooks.Infrastructure.Configurations;
 
 namespace Wayni.PaymentPix.Gateway.Webhooks.Application.Common.Handlers;
 
-public class KamiPayWebhookProcessor : IWebhookProcessor
+public class WebhookForwardingService : IWebhookForwardingService
 {
-    private readonly ILogger<KamiPayWebhookProcessor> _logger;
+    private readonly ILogger<WebhookForwardingService> _logger;
     private readonly WebhookRoutingOptions _routingOptions;
 
-    public KamiPayWebhookProcessor(ILogger<KamiPayWebhookProcessor> logger, IOptions<WebhookRoutingOptions> routingOptions)
+    public WebhookForwardingService(ILogger<WebhookForwardingService> logger,
+        IOptions<WebhookRoutingOptions> routingOptions)
     {
         _logger = logger;
         _routingOptions = routingOptions.Value;
     }
 
-    public (string destination, bool success) ResolveTarget(KamiPayWebhookEvent webhook)
+    public (string destination, bool success) ResolveTarget(string eventType)
     {
-        var eventType = webhook.KamiPayEventType.ToString();
-
         var route = _routingOptions.Routes
             .FirstOrDefault(r => r.EventType.Equals(eventType, StringComparison.OrdinalIgnoreCase));
 

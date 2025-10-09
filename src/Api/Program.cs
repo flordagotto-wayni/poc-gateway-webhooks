@@ -1,4 +1,5 @@
 using Serilog;
+using System.Net;
 using Wayni.PaymentPix.Gateway.Webhooks.Api.Extensions;
 using Wayni.PaymentPix.Gateway.Webhooks.Application.Common.Handlers;
 using Wayni.PaymentPix.Gateway.Webhooks.Application.Common.Interfaces;
@@ -31,16 +32,29 @@ try
 
     builder.Services.AddHttpClient();
     builder.ConfigureServices();
-    builder.Services.AddHttpForwarder();
-    builder.Services.AddScoped<IWebhookProcessor, KamiPayWebhookProcessor>();
+    builder.Services.AddScoped<IWebhookForwardingService, WebhookForwardingService>();
 
     #endregion
     
     #region Configuracion de YARP
     
+    builder.Services.AddHttpForwarder();
     builder.Services.AddReverseProxy()
         .LoadFromConfig(builder.Configuration.GetSection("ReverseProxy"));
-    
+
+    builder.Services.AddSingleton(sp =>
+    {
+        var socketsHandler = new SocketsHttpHandler()
+        {
+            UseProxy = false,
+            AllowAutoRedirect = false,
+            AutomaticDecompression = DecompressionMethods.None,
+            UseCookies = false
+        };
+
+        return new HttpMessageInvoker(socketsHandler);
+    });
+
     #endregion
 
     builder.Services.Configure<WebhookRoutingOptions>(
